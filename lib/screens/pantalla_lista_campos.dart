@@ -4,6 +4,7 @@ import '../data/campos.dart';
 import '../theme/colores.dart';
 import '../widgets/componentes.dart';
 import '../widgets/tarjeta_campo.dart';
+import 'pantalla_detalle_campo.dart';
 
 // ─────────────────────────────────────────────
 // LISTA DE CAMPOS
@@ -50,7 +51,18 @@ class PantallaListaCampos extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 24),
               itemCount: campos.length,
               separatorBuilder: (context, index) => const SizedBox(height: 14),
-              itemBuilder: (context, index) => TarjetaCampo(campo: campos[index]),
+              itemBuilder: (context, index) {
+                final campo = campos[index];
+                return TarjetaCampo(
+                  campo: campo,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PantallaDetalleCampo(campo: campo),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],

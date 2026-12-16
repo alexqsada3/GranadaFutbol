@@ -7,6 +7,7 @@ class CampoFutbol {
   final String ubicacion;
   final String descripcion;
   final String enlace;
+  final String imagen;
   final bool reservaDirecta;
   final bool pendienteVerificacion;
 
@@ -15,6 +16,7 @@ class CampoFutbol {
     required this.ubicacion,
     required this.descripcion,
     required this.enlace,
+    required this.imagen,
     this.reservaDirecta = true,
     this.pendienteVerificacion = false,
   });

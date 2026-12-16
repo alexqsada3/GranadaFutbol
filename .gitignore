@@ -24,3 +24,5 @@ ios/Flutter/flutter_export_environment.sh
 
 # Misc
 .DS_Store
+# Widget Preview related
+.widget_preview/

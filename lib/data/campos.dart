@@ -15,6 +15,7 @@ const String reservasAyuntamiento =
 const String reservasJuventud =
     'https://sporttia.com/centros/estadio-de-la-juventud-de-granada';
 
+// TODO: Actualizar a la nueva web de Campus Soccer Serrallo
 const String webSoccerClub = 'https://gratis-5681059.webadorsite.com/';
 
 // ─────────────────────────────────────────────
@@ -30,12 +31,14 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Cartuja · Granada',
           descripcion: 'Fútbol 5 · Césped artificial',
           enlace: reservasUgr,
+          imagen: 'images/campos/volta_ugr_cartuja.jpg',
         ),
         CampoFutbol(
           nombre: 'Estadio de la Juventud',
           ubicacion: 'Camino de Ronda · Granada',
           descripcion: 'Fútbol 5 · Césped artificial',
           enlace: reservasJuventud,
+          imagen: 'images/campos/volta_estadio_juventud.jpg',
         ),
       ];
 
@@ -46,24 +49,28 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Fuentenueva · Granada',
           descripcion: 'Campo de fútbol 7',
           enlace: reservasUgr,
+          imagen: 'images/campos/f7_ugr_fuentenueva.jpg',
         ),
         CampoFutbol(
           nombre: 'UGR Cartuja',
           ubicacion: 'Cartuja · Granada',
           descripcion: 'Campo de fútbol 7',
           enlace: reservasUgr,
+          imagen: 'images/campos/f7_ugr_cartuja.jpg',
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
           ubicacion: 'Armilla · Granada',
           descripcion: 'Fútbol 7 · Césped artificial',
           enlace: reservasDiputacion,
+          imagen: 'images/campos/f7_diputacion.jpg',
         ),
         CampoFutbol(
           nombre: 'CD Soccer Club Granada',
           ubicacion: 'Granada',
           descripcion: 'Consultar alquiler de fútbol 7',
           enlace: webSoccerClub,
+          imagen: 'images/campos/f7_soccer_club.jpg',
           reservaDirecta: false,
         ),
         CampoFutbol(
@@ -71,6 +78,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/f7_paquillo_fernandez.jpg',
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -78,6 +86,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/f7_caseria_montijo.jpg',
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -85,6 +94,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/f7_felix_rodriguez.jpg',
           pendienteVerificacion: true,
         ),
       ];
@@ -96,31 +106,28 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Fuentenueva · Granada',
           descripcion: 'Campo de fútbol 11',
           enlace: reservasUgr,
+          imagen: 'images/campos/f11_ugr_fuentenueva.jpg',
         ),
         CampoFutbol(
           nombre: 'UGR Cartuja',
           ubicacion: 'Cartuja · Granada',
           descripcion: 'Campo de fútbol 11',
           enlace: reservasUgr,
+          imagen: 'images/campos/f11_ugr_cartuja.jpg',
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
           ubicacion: 'Armilla · Granada',
           descripcion: 'Fútbol 11 · Césped artificial',
           enlace: reservasDiputacion,
-        ),
-        CampoFutbol(
-          nombre: 'CD Soccer Club Granada',
-          ubicacion: 'Granada',
-          descripcion: 'Consultar alquiler de fútbol 11',
-          enlace: webSoccerClub,
-          reservaDirecta: false,
+          imagen: 'images/campos/f11_diputacion.jpg',
         ),
         CampoFutbol(
           nombre: 'Polideportivo Molino Nuevo',
           ubicacion: 'Granada capital',
           descripcion: 'Fútbol 11 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/f11_molino_nuevo.jpg',
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -128,6 +135,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Fútbol 11 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/f11_parque_nueva_granada.jpg',
           pendienteVerificacion: true,
         ),
       ];
@@ -139,12 +147,14 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Fuentenueva · Granada',
           descripcion: 'Fútbol sala · Pista exterior',
           enlace: reservasUgr,
+          imagen: 'images/campos/pista_ugr_fuentenueva.jpg',
         ),
         CampoFutbol(
           nombre: 'Polideportivo Casería de Montijo',
           ubicacion: 'Granada capital',
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/pista_caseria_montijo.jpg',
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -152,6 +162,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/pista_molino_nuevo.jpg',
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -159,6 +170,7 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Granada capital',
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/pista_parque_nueva_granada.jpg',
           pendienteVerificacion: true,
         ),
       ];
@@ -170,30 +182,35 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           ubicacion: 'Fuentenueva · Granada',
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
+          imagen: 'images/campos/pabellon_fuentenueva_1.jpg',
         ),
         CampoFutbol(
           nombre: 'Pabellón Fuentenueva 2',
           ubicacion: 'Fuentenueva · Granada',
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
+          imagen: 'images/campos/pabellon_fuentenueva_2.jpg',
         ),
         CampoFutbol(
           nombre: 'Pabellón UGR Cartuja',
           ubicacion: 'Cartuja · Granada',
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
+          imagen: 'images/campos/pabellon_ugr_cartuja.jpg',
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
           ubicacion: 'Armilla · Granada',
           descripcion: 'Fútbol sala · Instalación cubierta',
           enlace: reservasDiputacion,
+          imagen: 'images/campos/pabellon_diputacion.jpg',
         ),
         CampoFutbol(
           nombre: 'Polideportivo Paquillo Fernández',
           ubicacion: 'Granada capital',
           descripcion: 'Pabellón · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
+          imagen: 'images/campos/pabellon_paquillo_fernandez.jpg',
           pendienteVerificacion: true,
         ),
       ];

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models/campo_futbol.dart';
 import '../theme/colores.dart';
@@ -11,20 +10,13 @@ import 'componentes.dart';
 
 class TarjetaCampo extends StatelessWidget {
   final CampoFutbol campo;
+  final VoidCallback onTap;
 
-  const TarjetaCampo({super.key, required this.campo});
-
-  Future<void> _abrirEnlace(BuildContext context) async {
-    final abierto = await launchUrl(
-      Uri.parse(campo.enlace),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!abierto && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No se pudo abrir el enlace')),
-      );
-    }
-  }
+  const TarjetaCampo({
+    super.key,
+    required this.campo,
+    required this.onTap,
+  });
 
   String get _etiqueta {
     if (campo.pendienteVerificacion) return 'PENDIENTE DE VERIFICAR';
@@ -32,92 +24,127 @@ class TarjetaCampo extends StatelessWidget {
     return 'CONSULTAR ALQUILER';
   }
 
-  String get _textoBoton {
-    if (campo.pendienteVerificacion) return 'Consultar instalación';
-    if (campo.reservaDirecta) return 'Consultar disponibilidad y reservar';
-    return 'Consultar alquiler';
-  }
-
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
 
     return TarjetaBase(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: verdeOscuro,
-                    borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      radio: 24,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: SizedBox(
+          height: 185,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: fondoTarjeta),
+
+              Align(
+                alignment: Alignment.centerRight,
+                child: FractionallySizedBox(
+                  widthFactor: 0.65,
+                  heightFactor: 1,
+                  child: Image.asset(
+                    campo.imagen,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                   ),
-                  child: const Icon(Icons.place, color: verdePrincipal),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        campo.nombre,
-                        style: texto.titleMedium?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        campo.ubicacion,
-                        style:
-                            texto.bodySmall?.copyWith(color: textoSecundario),
-                      ),
+              ),
+
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      fondoTarjeta,
+                      fondoTarjeta.withValues(alpha: 0.85),
+                      fondoTarjeta.withValues(alpha: 0.0),
                     ],
+                    stops: const [0.0, 0.45, 0.85],
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(
-              campo.descripcion,
-              style: const TextStyle(color: textoSecundario),
-            ),
-            const SizedBox(height: 14),
-            EtiquetaVerde(_etiqueta),
-            const SizedBox(height: 18),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: FilledButton(
-                onPressed: () => _abrirEnlace(context),
-                style: FilledButton.styleFrom(
-                  backgroundColor: verdePrincipal,
-                  foregroundColor: fondoOscuro,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Flexible(
-                      child: Text(
-                        _textoBoton,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(9),
+                          decoration: BoxDecoration(
+                            color: verdeOscuro,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.place,
+                            color: verdePrincipal,
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                campo.nombre,
+                                style: texto.titleMedium?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                campo.ubicacion,
+                                style: texto.bodySmall
+                                    ?.copyWith(color: textoSecundario),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          campo.descripcion,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            EtiquetaVerde(_etiqueta),
+                            const Spacer(),
+                            const Icon(
+                              Icons.arrow_forward_ios,
+                              color: verdePrincipal,
+                              size: 16,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
