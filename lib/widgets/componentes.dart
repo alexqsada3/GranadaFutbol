@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../theme/colores.dart';
 
 // ─────────────────────────────────────────────
-// COMPONENTES DE DISEÑO (GLASS iOS)
+// COMPONENTES DE DISEÑO (GLASS iOS + ACENTO NEÓN)
 // ─────────────────────────────────────────────
 
 class EtiquetaVerde extends StatelessWidget {
@@ -19,13 +19,17 @@ class EtiquetaVerde extends StatelessWidget {
       decoration: BoxDecoration(
         color: acentoLima.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(50),
+        border: Border.all(
+          color: acentoLima.withValues(alpha: 0.35),
+          width: 0.8,
+        ),
       ),
       child: Text(
         texto,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: acentoLima,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.2,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.4,
             ),
       ),
     );
@@ -50,7 +54,7 @@ class TituloPantalla extends StatelessWidget {
         Text(
           subtitulo.toUpperCase(),
           style: const TextStyle(
-            color: verdePrincipal,
+            color: acentoLima, // detalle neón
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 2.2,
@@ -87,10 +91,10 @@ class BotonVolver extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.10),
+              color: Colors.white.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(50),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.18),
+                color: Colors.white.withValues(alpha: 0.16),
                 width: 0.8,
               ),
             ),
@@ -104,13 +108,13 @@ class BotonVolver extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.chevron_left,
-                        color: verdePrincipal, size: 20),
+                        color: acentoLima, size: 20),
                     const SizedBox(width: 2),
                     Text(
                       texto,
                       style: const TextStyle(
-                        color: verdePrincipal,
-                        fontWeight: FontWeight.w600,
+                        color: acentoLima,
+                        fontWeight: FontWeight.w700,
                         fontSize: 15,
                       ),
                     ),
@@ -166,7 +170,7 @@ class TarjetaBase extends StatelessWidget {
               gradient: gradiente,
               borderRadius: borde,
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.15),
+                color: Colors.white.withValues(alpha: 0.14),
                 width: 0.8,
               ),
             ),
@@ -175,6 +179,8 @@ class TarjetaBase extends StatelessWidget {
               child: InkWell(
                 borderRadius: borde,
                 onTap: onTap,
+                splashColor: acentoLima.withValues(alpha: 0.10),
+                highlightColor: acentoLima.withValues(alpha: 0.05),
                 child: child,
               ),
             ),

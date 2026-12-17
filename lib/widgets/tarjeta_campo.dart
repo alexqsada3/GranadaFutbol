@@ -26,23 +26,26 @@ class TarjetaCampo extends StatelessWidget {
 
     return TarjetaBase(
       onTap: onTap,
-      radio: 24,
+      radio: 26,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(26),
         child: SizedBox(
-          height: 185,
+          height: 190,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // 1. Imagen ocupando TODA la tarjeta (no solo la derecha)
+              // 1. Foto a ancho completo, alineada a la derecha.
+              //    Así no hay borde recto de inicio de imagen.
               Image.asset(
                 campo.imagen,
                 fit: BoxFit.cover,
                 alignment: Alignment.centerRight,
-                errorBuilder: (_, __, ___) => const ColoredBox(color: fondoTarjeta),
+                errorBuilder: (_, __, ___) =>
+                    const ColoredBox(color: fondoTarjeta),
               ),
 
-              // 2. Degradado horizontal muy suave de izquierda (opaco) a derecha (transparente)
+              // 2. Degradado largo y progresivo: opaco a la izquierda,
+              //    transparente hacia la derecha. Sin cortes.
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -50,13 +53,16 @@ class TarjetaCampo extends StatelessWidget {
                     end: Alignment.centerRight,
                     colors: [
                       fondoTarjeta,
-                      fondoTarjeta.withValues(alpha: 0.96),
-                      fondoTarjeta.withValues(alpha: 0.85),
+                      fondoTarjeta.withValues(alpha: 0.99),
+                      fondoTarjeta.withValues(alpha: 0.95),
+                      fondoTarjeta.withValues(alpha: 0.88),
+                      fondoTarjeta.withValues(alpha: 0.75),
                       fondoTarjeta.withValues(alpha: 0.55),
-                      fondoTarjeta.withValues(alpha: 0.15),
+                      fondoTarjeta.withValues(alpha: 0.30),
+                      fondoTarjeta.withValues(alpha: 0.10),
                       Colors.transparent,
                     ],
-                    stops: const [0.0, 0.30, 0.48, 0.65, 0.80, 1.0],
+                    stops: const [0.0, 0.18, 0.30, 0.42, 0.52, 0.62, 0.72, 0.84, 0.95],
                   ),
                 ),
               ),
@@ -73,7 +79,7 @@ class TarjetaCampo extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(9),
                           decoration: BoxDecoration(
-                            color: verdeOscuro,
+                            color: verdeOscuro.withValues(alpha: 0.9),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
@@ -91,7 +97,7 @@ class TarjetaCampo extends StatelessWidget {
                                 campo.nombre,
                                 style: texto.titleMedium?.copyWith(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w700,
                                 ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -126,7 +132,7 @@ class TarjetaCampo extends StatelessWidget {
                             const Spacer(),
                             const Icon(
                               Icons.arrow_forward_ios,
-                              color: verdePrincipal,
+                              color: acentoLima,
                               size: 16,
                             ),
                           ],

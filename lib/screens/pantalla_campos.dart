@@ -5,10 +5,6 @@ import '../widgets/componentes.dart';
 import '../widgets/tarjeta_modalidad.dart';
 import 'pantalla_lista_campos.dart';
 
-// ─────────────────────────────────────────────
-// MENÚ PRINCIPAL DE CAMPOS
-// ─────────────────────────────────────────────
-
 class PantallaCampos extends StatefulWidget {
   const PantallaCampos({super.key});
 
@@ -29,7 +25,6 @@ class _PantallaCamposState extends State<PantallaCampos> {
     final modalidad = _modalidadSeleccionada;
 
     if (modalidad != null) {
-      // Botón "atrás" de Android vuelve un nivel en vez de cerrar la app
       return PopScope(
         canPop: false,
         onPopInvokedWithResult: (didPop, _) {
@@ -51,7 +46,7 @@ class _PantallaCamposState extends State<PantallaCampos> {
     }
 
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -68,13 +63,13 @@ class _PantallaCamposState extends State<PantallaCampos> {
                 .bodyLarge
                 ?.copyWith(color: textoSecundario),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
           Expanded(
             child: Column(
               children: [
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '01',
+                    icono: '',
                     titulo: 'Fútbol Sala',
                     descripcion: 'Pistas y pabellones',
                     onTap: () => _seleccionar('Fútbol Sala'),
@@ -83,7 +78,7 @@ class _PantallaCamposState extends State<PantallaCampos> {
                 const SizedBox(height: 12),
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '02',
+                    icono: '',
                     titulo: 'Fútbol Volta',
                     descripcion: 'Fútbol 5 · Césped artificial',
                     onTap: () => _seleccionar('Fútbol Volta'),
@@ -92,7 +87,7 @@ class _PantallaCamposState extends State<PantallaCampos> {
                 const SizedBox(height: 12),
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '03',
+                    icono: '',
                     titulo: 'Fútbol 7',
                     descripcion: 'Campos de fútbol 7',
                     onTap: () => _seleccionar('Fútbol 7'),
@@ -101,7 +96,7 @@ class _PantallaCamposState extends State<PantallaCampos> {
                 const SizedBox(height: 12),
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '04',
+                    icono: '',
                     titulo: 'Fútbol 11',
                     descripcion: 'Campos de fútbol 11',
                     onTap: () => _seleccionar('Fútbol 11'),
@@ -116,10 +111,6 @@ class _PantallaCamposState extends State<PantallaCampos> {
   }
 }
 
-// ─────────────────────────────────────────────
-// SUBMENÚ FÚTBOL SALA
-// ─────────────────────────────────────────────
-
 class PantallaTiposFutbolSala extends StatelessWidget {
   final ValueChanged<String> onElegirTipo;
   final VoidCallback onVolver;
@@ -133,12 +124,13 @@ class PantallaTiposFutbolSala extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: 14),
           BotonVolver(texto: 'Modalidades', onPressed: onVolver),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
           const TituloPantalla(
             subtitulo: 'Fútbol Sala',
             titulo: 'Elige dónde jugar',
@@ -148,13 +140,13 @@ class PantallaTiposFutbolSala extends StatelessWidget {
             'Selecciona el tipo de instalación.',
             style: TextStyle(color: textoSecundario),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
           Expanded(
             child: Column(
               children: [
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '01',
+                    icono: '',
                     titulo: 'Pista',
                     descripcion: 'Fútbol sala al aire libre',
                     onTap: () => onElegirTipo('Pista'),
@@ -163,7 +155,7 @@ class PantallaTiposFutbolSala extends StatelessWidget {
                 const SizedBox(height: 14),
                 Expanded(
                   child: TarjetaModalidad(
-                    icono: '02',
+                    icono: '',
                     titulo: 'Pabellón',
                     descripcion: 'Fútbol sala en pista cubierta',
                     onTap: () => onElegirTipo('Pabellón'),

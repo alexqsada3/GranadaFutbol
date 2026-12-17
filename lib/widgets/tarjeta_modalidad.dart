@@ -4,10 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../theme/colores.dart';
 import 'componentes.dart';
 
-// ─────────────────────────────────────────────
-// TARJETA DE MODALIDAD (ESTILO iOS)
-// ─────────────────────────────────────────────
-
 class TarjetaModalidad extends StatelessWidget {
   final String icono;
   final String titulo;
@@ -24,66 +20,61 @@ class TarjetaModalidad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texto = Theme.of(context).textTheme;
-
     return TarjetaBase(
       onTap: onTap,
       radio: 26,
-      child: SizedBox.expand(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          child: Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: verdeOscuro,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  icono,
-                  style: GoogleFonts.barlowCondensed(
-                    color: verdePrincipal,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 24,
-                    letterSpacing: 0.5,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Barra vertical de acento (se estira con la altura de la fila)
+            Container(
+              width: 4,
+              decoration: BoxDecoration(
+                color: acentoLima,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    titulo,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.barlowCondensed(
+                      color: Colors.white,
+                      fontSize: 30,
+                      height: 1.0,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      titulo,
-                      style: texto.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.4,
-                      ),
+                  const SizedBox(height: 6),
+                  Text(
+                    descripcion,
+                    style: const TextStyle(
+                      color: textoSecundario,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      descripcion,
-                      style: texto.bodyMedium?.copyWith(
-                        color: textoSecundario,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Icon(
+            ),
+            const SizedBox(width: 12),
+            Center(
+              child: Icon(
                 Icons.chevron_right,
-                color: verdePrincipal.withValues(alpha: 0.9),
-                size: 26,
+                color: acentoLima,
+                size: 28,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
