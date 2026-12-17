@@ -4,10 +4,6 @@ import '../models/campo_futbol.dart';
 import '../theme/colores.dart';
 import 'componentes.dart';
 
-// ─────────────────────────────────────────────
-// TARJETA DE CADA INSTALACIÓN
-// ─────────────────────────────────────────────
-
 class TarjetaCampo extends StatelessWidget {
   final CampoFutbol campo;
   final VoidCallback onTap;
@@ -38,22 +34,15 @@ class TarjetaCampo extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              const ColoredBox(color: fondoTarjeta),
-
-              Align(
+              // 1. Imagen ocupando TODA la tarjeta (no solo la derecha)
+              Image.asset(
+                campo.imagen,
+                fit: BoxFit.cover,
                 alignment: Alignment.centerRight,
-                child: FractionallySizedBox(
-                  widthFactor: 0.65,
-                  heightFactor: 1,
-                  child: Image.asset(
-                    campo.imagen,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
+                errorBuilder: (_, __, ___) => const ColoredBox(color: fondoTarjeta),
               ),
 
+              // 2. Degradado horizontal muy suave de izquierda (opaco) a derecha (transparente)
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -61,14 +50,18 @@ class TarjetaCampo extends StatelessWidget {
                     end: Alignment.centerRight,
                     colors: [
                       fondoTarjeta,
+                      fondoTarjeta.withValues(alpha: 0.96),
                       fondoTarjeta.withValues(alpha: 0.85),
-                      fondoTarjeta.withValues(alpha: 0.0),
+                      fondoTarjeta.withValues(alpha: 0.55),
+                      fondoTarjeta.withValues(alpha: 0.15),
+                      Colors.transparent,
                     ],
-                    stops: const [0.0, 0.45, 0.85],
+                    stops: const [0.0, 0.30, 0.48, 0.65, 0.80, 1.0],
                   ),
                 ),
               ),
 
+              // 3. Contenido
               Padding(
                 padding: const EdgeInsets.all(18),
                 child: Column(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/campo_futbol.dart';
@@ -86,10 +87,11 @@ class PantallaDetalleCampo extends StatelessWidget {
               delegate: SliverChildListDelegate([
                 Text(
                   campo.nombre,
-                  style: const TextStyle(
+                  style: GoogleFonts.barlowCondensed(
                     color: Colors.white,
-                    fontSize: 26,
+                    fontSize: 34,
                     fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -105,7 +107,6 @@ class PantallaDetalleCampo extends StatelessWidget {
                   style: const TextStyle(color: Colors.white70, fontSize: 15),
                 ),
                 const SizedBox(height: 24),
-                // Hueco para Google Maps (próximamente)
                 TarjetaBase(
                   child: Container(
                     height: 160,

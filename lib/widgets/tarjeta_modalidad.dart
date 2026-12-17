@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/colores.dart';
 import 'componentes.dart';
 
 // ─────────────────────────────────────────────
-// TARJETA DE MODALIDAD
+// TARJETA DE MODALIDAD (ESTILO iOS)
 // ─────────────────────────────────────────────
 
 class TarjetaModalidad extends StatelessWidget {
@@ -27,14 +28,15 @@ class TarjetaModalidad extends StatelessWidget {
 
     return TarjetaBase(
       onTap: onTap,
+      radio: 26,
       child: SizedBox.expand(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           child: Row(
             children: [
               Container(
-                width: 55,
-                height: 55,
+                width: 52,
+                height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: verdeOscuro,
@@ -42,14 +44,15 @@ class TarjetaModalidad extends StatelessWidget {
                 ),
                 child: Text(
                   icono,
-                  style: const TextStyle(
+                  style: GoogleFonts.barlowCondensed(
                     color: verdePrincipal,
                     fontWeight: FontWeight.w900,
-                    fontSize: 20,
+                    fontSize: 24,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -59,19 +62,26 @@ class TarjetaModalidad extends StatelessWidget {
                       titulo,
                       style: texto.titleLarge?.copyWith(
                         color: Colors.white,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       descripcion,
-                      style:
-                          texto.bodyMedium?.copyWith(color: textoSecundario),
+                      style: texto.bodyMedium?.copyWith(
+                        color: textoSecundario,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward, color: verdePrincipal),
+              Icon(
+                Icons.chevron_right,
+                color: verdePrincipal.withValues(alpha: 0.9),
+                size: 26,
+              ),
             ],
           ),
         ),

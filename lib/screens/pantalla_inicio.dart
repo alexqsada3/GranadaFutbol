@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/colores.dart';
 import '../widgets/componentes.dart';
@@ -29,24 +30,24 @@ class PantallaInicio extends StatelessWidget {
           // Cabecera: GRANADA / FÚTBOL + logo GF
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'GRANADA',
-                      style: TextStyle(
+                      style: GoogleFonts.barlowCondensed(
                         color: verdePrincipal,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 3,
                       ),
                     ),
                     Text(
                       'FÚTBOL',
-                      style: TextStyle(
+                      style: GoogleFonts.barlowCondensed(
                         color: Colors.white,
-                        fontSize: 30,
+                        fontSize: 38,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1,
                       ),
@@ -60,12 +61,12 @@ class PantallaInicio extends StatelessWidget {
                   color: fondoTarjetaClaro,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Text(
+                child: Text(
                   'GF',
-                  style: TextStyle(
+                  style: GoogleFonts.barlowCondensed(
                     color: verdePrincipal,
                     fontWeight: FontWeight.w900,
-                    fontSize: 20,
+                    fontSize: 22,
                   ),
                 ),
               ),
@@ -74,13 +75,14 @@ class PantallaInicio extends StatelessWidget {
 
           const SizedBox(height: 35),
 
-          const Text(
+          Text(
             'Tu próximo partido\nempieza aquí.',
-            style: TextStyle(
+            style: GoogleFonts.barlowCondensed(
               color: Colors.white,
-              fontSize: 32,
-              height: 38 / 32,
+              fontSize: 42,
+              height: 42 / 42,
               fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
             ),
           ),
 
