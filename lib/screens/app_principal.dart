@@ -28,7 +28,7 @@ class _GranadaFutbolAppState extends State<GranadaFutbolApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: fondoOscuro,
+      backgroundColor: Colors.transparent,
       extendBody: true,
       body: Container(
         decoration: const BoxDecoration(
@@ -65,66 +65,74 @@ class _GranadaFutbolAppState extends State<GranadaFutbolApp> {
           },
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(30),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-            child: Container(
-              decoration: BoxDecoration(
-                color: fondoTarjeta.withValues(alpha: 0.38),
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.14),
-                  width: 0.8,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.30),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.only(bottom: 8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 64), // mucho más estrecha
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+              child: Container(
+                height: 52,
+                decoration: BoxDecoration(
+                  color: fondoTarjeta.withValues(alpha: 0.38),
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    width: 0.8,
                   ),
-                ],
-              ),
-              child: NavigationBarTheme(
-                data: NavigationBarThemeData(
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  indicatorColor: acentoLima.withValues(alpha: 0.16),
-                  labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-                  iconTheme: WidgetStateProperty.resolveWith(
-                    (estados) => IconThemeData(
-                      size: 22,
-                      color: estados.contains(WidgetState.selected)
-                          ? acentoLima
-                          : textoSecundario,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.30),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: NavigationBarTheme(
+                  data: NavigationBarThemeData(
+                    backgroundColor: Colors.transparent,
+                    elevation: 0,
+                    height: 52,
+                    indicatorColor: verdePrincipal.withValues(alpha: 0.16),
+                    labelBehavior:
+                        NavigationDestinationLabelBehavior.alwaysShow,
+                    iconTheme: WidgetStateProperty.resolveWith(
+                      (estados) => IconThemeData(
+                        size: 20,
+                        color: estados.contains(WidgetState.selected)
+                            ? verdePrincipal
+                            : textoSecundario,
+                      ),
+                    ),
+                    labelTextStyle: WidgetStateProperty.resolveWith(
+                      (estados) {
+                        final seleccionado =
+                            estados.contains(WidgetState.selected);
+                        return TextStyle(
+                          fontSize: 9,
+                          letterSpacing: -0.1,
+                          height: 1.0,
+                          color:
+                              seleccionado ? verdePrincipal : textoSecundario,
+                          fontWeight: seleccionado
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        );
+                      },
                     ),
                   ),
-                  labelTextStyle: WidgetStateProperty.resolveWith(
-                    (estados) {
-                      final seleccionado =
-                          estados.contains(WidgetState.selected);
-                      return TextStyle(
-                        fontSize: 10,
-                        letterSpacing: -0.1,
-                        color:
-                            seleccionado ? acentoLima : textoSecundario,
-                        fontWeight: seleccionado
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                      );
-                    },
+                  child: NavigationBar(
+                    height: 52,
+                    selectedIndex: _pantallaActual,
+                    onDestinationSelected: _irA,
+                    destinations: [
+                      for (final (icono, texto) in _secciones)
+                        NavigationDestination(icon: Icon(icono), label: texto),
+                    ],
                   ),
-                ),
-                child: NavigationBar(
-                  height: 56,
-                  selectedIndex: _pantallaActual,
-                  onDestinationSelected: _irA,
-                  destinations: [
-                    for (final (icono, texto) in _secciones)
-                      NavigationDestination(icon: Icon(icono), label: texto),
-                  ],
                 ),
               ),
             ),

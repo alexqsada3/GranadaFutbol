@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/campo_futbol.dart';
 import '../theme/colores.dart';
 import '../widgets/componentes.dart';
-
-// ─────────────────────────────────────────────
-// DETALLE DE UN CAMPO
-// ─────────────────────────────────────────────
 
 class PantallaDetalleCampo extends StatelessWidget {
   final CampoFutbol campo;
@@ -41,6 +39,8 @@ class PantallaDetalleCampo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final punto = LatLng(campo.lat, campo.lng);
+
     return Scaffold(
       backgroundColor: fondoOscuro,
       body: CustomScrollView(
@@ -107,18 +107,37 @@ class PantallaDetalleCampo extends StatelessWidget {
                   style: const TextStyle(color: Colors.white70, fontSize: 15),
                 ),
                 const SizedBox(height: 24),
-                TarjetaBase(
-                  child: Container(
-                    height: 160,
-                    alignment: Alignment.center,
-                    child: const Column(
-                      mainAxisSize: MainAxisSize.min,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(22),
+                  child: SizedBox(
+                    height: 200,
+                    child: FlutterMap(
+                      options: MapOptions(
+                        initialCenter: punto,
+                        initialZoom: 15,
+                        interactionOptions: const InteractionOptions(
+                          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                        ),
+                      ),
                       children: [
-                        Icon(Icons.map, color: verdePrincipal, size: 40),
-                        SizedBox(height: 8),
-                        Text(
-                          'Mapa de ubicación próximamente',
-                          style: TextStyle(color: textoSecundario),
+                        TileLayer(
+                          urlTemplate:
+                              'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                          userAgentPackageName: 'com.granadafutbol.app',
+                        ),
+                        MarkerLayer(
+                          markers: [
+                            Marker(
+                              point: punto,
+                              width: 44,
+                              height: 44,
+                              child: const Icon(
+                                Icons.location_on,
+                                color: verdePrincipal,
+                                size: 40,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

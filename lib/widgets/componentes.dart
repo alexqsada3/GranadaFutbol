@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../theme/colores.dart';
 
 // ─────────────────────────────────────────────
-// COMPONENTES DE DISEÑO (GLASS iOS + ACENTO NEÓN)
+// COMPONENTES DE DISEÑO (GLASS iOS)
 // ─────────────────────────────────────────────
 
 class EtiquetaVerde extends StatelessWidget {
@@ -54,7 +54,7 @@ class TituloPantalla extends StatelessWidget {
         Text(
           subtitulo.toUpperCase(),
           style: const TextStyle(
-            color: acentoLima, // detalle neón
+            color: verdePrincipal, // antes amarillo
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 2.2,
@@ -74,7 +74,6 @@ class TituloPantalla extends StatelessWidget {
   }
 }
 
-/// Botón "volver" estilo iOS: píldora de cristal con chevron.
 class BotonVolver extends StatelessWidget {
   final String texto;
   final VoidCallback onPressed;
@@ -108,12 +107,12 @@ class BotonVolver extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.chevron_left,
-                        color: acentoLima, size: 20),
+                        color: verdePrincipal, size: 20), // antes amarillo
                     const SizedBox(width: 2),
                     Text(
                       texto,
                       style: const TextStyle(
-                        color: acentoLima,
+                        color: verdePrincipal, // antes amarillo
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                       ),
@@ -129,7 +128,6 @@ class BotonVolver extends StatelessWidget {
   }
 }
 
-/// Tarjeta de cristal tipo iOS: translúcida, desenfocada y con borde luminoso.
 class TarjetaBase extends StatelessWidget {
   final Widget child;
   final double radio;
@@ -179,8 +177,8 @@ class TarjetaBase extends StatelessWidget {
               child: InkWell(
                 borderRadius: borde,
                 onTap: onTap,
-                splashColor: acentoLima.withValues(alpha: 0.10),
-                highlightColor: acentoLima.withValues(alpha: 0.05),
+                splashColor: verdePrincipal.withValues(alpha: 0.10),
+                highlightColor: verdePrincipal.withValues(alpha: 0.05),
                 child: child,
               ),
             ),

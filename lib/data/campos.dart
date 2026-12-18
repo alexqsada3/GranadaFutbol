@@ -32,6 +32,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 5 · Césped artificial',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/volta_ugr_cartuja.jpg',
+          lat: 37.19070,
+          lng: -3.59960,
         ),
         CampoFutbol(
           nombre: 'Estadio de la Juventud',
@@ -39,6 +41,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 5 · Césped artificial',
           enlace: reservasJuventud,
           imagen: 'assets/images/campos/volta_estadio_juventud.jpg',
+          lat: 37.18424,
+          lng: -3.61584,
         ),
       ];
 
@@ -50,6 +54,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Campo de fútbol 7',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/f7_ugr_fuentenueva.jpg',
+          lat: 37.18385,
+          lng: -3.60720,
         ),
         CampoFutbol(
           nombre: 'UGR Cartuja',
@@ -57,6 +63,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Campo de fútbol 7',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/f7_ugr_cartuja.jpg',
+          lat: 37.19120,
+          lng: -3.60010,
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
@@ -64,6 +72,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 7 · Césped artificial',
           enlace: reservasDiputacion,
           imagen: 'assets/images/campos/f7_diputacion.jpg',
+          lat: 37.14490,
+          lng: -3.62230,
         ),
         CampoFutbol(
           nombre: 'CD Soccer Club Granada',
@@ -71,6 +81,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Consultar alquiler de fútbol 7',
           enlace: webSoccerClub,
           imagen: 'assets/images/campos/f7_soccer_club.jpg',
+          lat: 37.15580,
+          lng: -3.58250,
           reservaDirecta: false,
         ),
         CampoFutbol(
@@ -79,6 +91,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/f7_paquillo_fernandez.jpg',
+          lat: 37.18280,
+          lng: -3.61820,
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -87,6 +101,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/f7_caseria_montijo.jpg',
+          lat: 37.19708,
+          lng: -3.59972,
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -95,6 +111,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 7 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/f7_felix_rodriguez.jpg',
+          lat: 37.15295,
+          lng: -3.60610,
           pendienteVerificacion: true,
         ),
       ];
@@ -107,6 +125,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Campo de fútbol 11',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/f11_ugr_fuentenueva.jpg',
+          lat: 37.18395,
+          lng: -3.60780,
         ),
         CampoFutbol(
           nombre: 'UGR Cartuja',
@@ -114,6 +134,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Campo de fútbol 11',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/f11_ugr_cartuja.jpg',
+          lat: 37.19150,
+          lng: -3.60040,
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
@@ -121,6 +143,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 11 · Césped artificial',
           enlace: reservasDiputacion,
           imagen: 'assets/images/campos/f11_diputacion.jpg',
+          lat: 37.14440,
+          lng: -3.62180,
         ),
         CampoFutbol(
           nombre: 'Polideportivo Molino Nuevo',
@@ -128,6 +152,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 11 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/f11_molino_nuevo.jpg',
+          lat: 37.20889,
+          lng: -3.60889,
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -136,6 +162,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol 11 · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/f11_parque_nueva_granada.jpg',
+          lat: 37.20720,
+          lng: -3.59609,
           pendienteVerificacion: true,
         ),
       ];
@@ -148,6 +176,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol sala · Pista exterior',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/pista_ugr_fuentenueva.jpg',
+          lat: 37.18352,
+          lng: -3.60615,
         ),
         CampoFutbol(
           nombre: 'Polideportivo Casería de Montijo',
@@ -155,6 +185,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/pista_caseria_montijo.jpg',
+          lat: 37.19715,
+          lng: -3.59985,
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -163,6 +195,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/pista_molino_nuevo.jpg',
+          lat: 37.20875,
+          lng: -3.60870,
           pendienteVerificacion: true,
         ),
         CampoFutbol(
@@ -171,6 +205,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Pista exterior · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/pista_parque_nueva_granada.jpg',
+          lat: 37.20735,
+          lng: -3.59625,
           pendienteVerificacion: true,
         ),
       ];
@@ -183,6 +219,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/pabellon_fuentenueva_1.jpg',
+          lat: 37.18310,
+          lng: -3.60540,
         ),
         CampoFutbol(
           nombre: 'Pabellón Fuentenueva 2',
@@ -190,6 +228,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/pabellon_fuentenueva_2.jpg',
+          lat: 37.18285,
+          lng: -3.60515,
         ),
         CampoFutbol(
           nombre: 'Pabellón UGR Cartuja',
@@ -197,6 +237,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol sala · Pabellón cubierto',
           enlace: reservasUgr,
           imagen: 'assets/images/campos/pabellon_ugr_cartuja.jpg',
+          lat: 37.19045,
+          lng: -3.59880,
         ),
         CampoFutbol(
           nombre: 'Ciudad Deportiva Diputación',
@@ -204,6 +246,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Fútbol sala · Instalación cubierta',
           enlace: reservasDiputacion,
           imagen: 'assets/images/campos/pabellon_diputacion.jpg',
+          lat: 37.14590,
+          lng: -3.62120,
         ),
         CampoFutbol(
           nombre: 'Polideportivo Paquillo Fernández',
@@ -211,6 +255,8 @@ List<CampoFutbol> obtenerCampos(String modalidad) {
           descripcion: 'Pabellón · Pendiente de confirmar',
           enlace: reservasAyuntamiento,
           imagen: 'assets/images/campos/pabellon_paquillo_fernandez.jpg',
+          lat: 37.18223,
+          lng: -3.61874,
           pendienteVerificacion: true,
         ),
       ];

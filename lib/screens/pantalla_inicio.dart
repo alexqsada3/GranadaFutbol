@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../data/campos.dart';
+import '../models/campo_futbol.dart';
 import '../theme/colores.dart';
 import '../widgets/componentes.dart';
+import 'pantalla_detalle_campo.dart';
 
 class PantallaInicio extends StatefulWidget {
   final VoidCallback irACampos;
@@ -23,6 +27,19 @@ class PantallaInicio extends StatefulWidget {
 class _PantallaInicioState extends State<PantallaInicio>
     with SingleTickerProviderStateMixin {
   late final AnimationController _shineController;
+  late final PageController _pageController;
+  late final PageController _heroController;
+  Timer? _timer;
+
+  int _paginaActual = 0;
+  int _heroActual = 0;
+
+  late final List<CampoFutbol> _destacados = [
+    ...obtenerCampos('Fútbol 7').take(2),
+    ...obtenerCampos('Fútbol Volta').take(1),
+    ...obtenerCampos('Fútbol 11').take(1),
+    ...obtenerCampos('Pabellón').take(1),
+  ];
 
   @override
   void initState() {
@@ -31,12 +48,45 @@ class _PantallaInicioState extends State<PantallaInicio>
       vsync: this,
       duration: const Duration(seconds: 4),
     )..repeat();
+
+    _pageController = PageController(viewportFraction: 0.92);
+    _heroController = PageController(viewportFraction: 0.94);
+
+    _timer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!mounted) return;
+      final next = (_paginaActual + 1) % _destacados.length;
+      _pageController.animateToPage(
+        next,
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeInOutCubic,
+      );
+    });
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
+    _pageController.dispose();
+    _heroController.dispose();
     _shineController.dispose();
     super.dispose();
+  }
+
+  String get _saludo {
+    final h = DateTime.now().hour;
+    if (h < 12) return 'Buenos días';
+    if (h < 20) return 'Buenas tardes';
+    return 'Buenas noches';
+  }
+
+  int get _totalInstalaciones {
+    return [
+      'Fútbol Volta',
+      'Fútbol 7',
+      'Fútbol 11',
+      'Pista',
+      'Pabellón',
+    ].fold<int>(0, (acc, m) => acc + obtenerCampos(m).length);
   }
 
   @override
@@ -49,7 +99,7 @@ class _PantallaInicioState extends State<PantallaInicio>
           ),
         ),
         SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 18, 22, 110),
+          padding: const EdgeInsets.fromLTRB(22, 18, 22, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -62,12 +112,12 @@ class _PantallaInicioState extends State<PantallaInicio>
                         _FadeSlideIn(
                           delay: 0,
                           child: Text(
-                            'GRANADA',
+                            'FÚTBOL AMATEUR · GRANADA',
                             style: GoogleFonts.barlowCondensed(
                               color: acentoLima,
-                              fontSize: 14,
+                              fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 3,
+                              letterSpacing: 2.6,
                             ),
                           ),
                         ),
@@ -92,11 +142,11 @@ class _PantallaInicioState extends State<PantallaInicio>
                   ),
                 ],
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 26),
               _FadeSlideIn(
                 delay: 180,
                 child: Text(
-                  'Tu próximo partido\nempieza aquí.',
+                  '$_saludo.\n¿Dónde jugamos hoy?',
                   style: GoogleFonts.barlowCondensed(
                     color: Colors.white,
                     fontSize: 42,
@@ -110,24 +160,143 @@ class _PantallaInicioState extends State<PantallaInicio>
               _FadeSlideIn(
                 delay: 240,
                 child: Text(
-                  'Encuentra campos en Granada y organiza partidos con tus amigos.',
+                  'Encuentra campos, pistas y pabellones en Granada y organiza el partido con tus amigos.',
                   style: Theme.of(context)
                       .textTheme
                       .bodyLarge
                       ?.copyWith(color: textoSecundario),
                 ),
               ),
-              const SizedBox(height: 24),
-              _FadeSlideIn(
-                delay: 300,
-                child: _TarjetaPrincipal(
-                  onTap: widget.irACampos,
-                  shineController: _shineController,
-                ),
-              ),
               const SizedBox(height: 16),
               _FadeSlideIn(
+                delay: 280,
+                child: Row(
+                  children: [
+                    _PuntoNeon(),
+                    const SizedBox(width: 8),
+                    Text(
+                      '$_totalInstalaciones instalaciones disponibles ahora',
+                      style: const TextStyle(
+                        color: textoSecundario,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 22),
+
+              // CARRUSEL HERO MANUAL
+              _FadeSlideIn(
+                delay: 320,
+                child: SizedBox(
+                  height: 280,
+                  child: PageView(
+                    controller: _heroController,
+                    physics: const BouncingScrollPhysics(),
+                    onPageChanged: (i) => setState(() => _heroActual = i),
+                    children: [
+                      _HeroCard(
+                        etiqueta: 'EXPLORA GRANADA',
+                        titulo: 'Encuentra tu\ncampo ideal',
+                        subtitulo:
+                            'Fútbol sala, fútbol 5,\nfútbol 7 y fútbol 11.',
+                        accion: 'EXPLORAR CAMPOS',
+                        onTap: widget.irACampos,
+                        shineController: _shineController,
+                      ),
+                      _HeroCard(
+                        etiqueta: 'NUEVO PARTIDO',
+                        titulo: 'Crea tu partido\npersonalizado',
+                        subtitulo:
+                            'Elige modalidad, campo,\nfecha, hora y plazas.',
+                        accion: 'CREAR PARTIDO',
+                        onTap: widget.irAPartidos,
+                        shineController: _shineController,
+                      ),
+                      _HeroCard(
+                        etiqueta: 'ORGANIZA',
+                        titulo: 'Gestiona tus\npartidos',
+                        subtitulo:
+                            'Consulta tus encuentros\ncreados y su cuenta atrás.',
+                        accion: 'MIS PARTIDOS',
+                        onTap: widget.irAPartidos,
+                        shineController: _shineController,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              _Indicadores(total: 3, actual: _heroActual),
+
+              const SizedBox(height: 26),
+
+              // CAMPOS DESTACADOS
+              _FadeSlideIn(
                 delay: 360,
+                child: Row(
+                  children: [
+                    Text(
+                      'CAMPOS DESTACADOS',
+                      style: GoogleFonts.barlowCondensed(
+                        color: acentoLima,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 2.2,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${_paginaActual + 1}/${_destacados.length}',
+                      style: const TextStyle(
+                        color: textoSecundario,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _FadeSlideIn(
+                delay: 400,
+                child: SizedBox(
+                  height: 170,
+                  child: PageView.builder(
+                    controller: _pageController,
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: _destacados.length,
+                    onPageChanged: (i) => setState(() => _paginaActual = i),
+                    itemBuilder: (context, index) {
+                      final campo = _destacados[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 12),
+                        child: _TarjetaDestacada(
+                          campo: campo,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  PantallaDetalleCampo(campo: campo),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Indicadores(
+                total: _destacados.length,
+                actual: _paginaActual,
+              ),
+
+              const SizedBox(height: 22),
+
+              _FadeSlideIn(
+                delay: 460,
                 child: _BotonMisPartidos(onPressed: widget.irAPartidos),
               ),
             ],
@@ -139,7 +308,152 @@ class _PantallaInicioState extends State<PantallaInicio>
 }
 
 // ─────────────────────────────────────────────
-// LOGO GF CON ROTACIÓN 3D Y CRISTAL LIGERO
+// TARJETA HERO DE CRISTAL CON SHINE
+// ─────────────────────────────────────────────
+
+class _HeroCard extends StatefulWidget {
+  final String etiqueta;
+  final String titulo;
+  final String subtitulo;
+  final String accion;
+  final VoidCallback onTap;
+  final AnimationController shineController;
+
+  const _HeroCard({
+    required this.etiqueta,
+    required this.titulo,
+    required this.subtitulo,
+    required this.accion,
+    required this.onTap,
+    required this.shineController,
+  });
+
+  @override
+  State<_HeroCard> createState() => _HeroCardState();
+}
+
+class _HeroCardState extends State<_HeroCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _pressed ? 0.97 : 1.0,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(26),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(26),
+                  color: fondoTarjeta.withValues(alpha: 0.20),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    width: 0.8,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.20),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          EtiquetaVerde(widget.etiqueta),
+                          const SizedBox(height: 18),
+                          Text(
+                            widget.titulo,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              height: 33 / 28,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            widget.subtitulo,
+                            style: const TextStyle(color: textoSecundario),
+                          ),
+                          const Spacer(),
+                          Row(
+                            children: [
+                              Text(
+                                widget.accion,
+                                style: const TextStyle(
+                                  color: acentoLima,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 1,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              const Icon(Icons.arrow_forward,
+                                  color: acentoLima),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: AnimatedBuilder(
+                          animation: widget.shineController,
+                          builder: (context, _) {
+                            final t = widget.shineController.value;
+                            final offset = -1.0 + t * 2.4;
+                            return ShaderMask(
+                              blendMode: BlendMode.srcATop,
+                              shaderCallback: (rect) {
+                                return LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    Colors.transparent,
+                                    Colors.white.withValues(alpha: 0.10),
+                                    Colors.transparent,
+                                  ],
+                                  stops: [
+                                    (offset - 0.2).clamp(0.0, 1.0),
+                                    offset.clamp(0.0, 1.0),
+                                    (offset + 0.2).clamp(0.0, 1.0),
+                                  ],
+                                ).createShader(rect);
+                              },
+                              child: const SizedBox.expand(),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// LOGO GF CON ROTACIÓN 3D Y CRISTAL
 // ─────────────────────────────────────────────
 
 class _LogoGFAnimado extends StatefulWidget {
@@ -218,132 +532,97 @@ class _LogoGFAnimadoState extends State<_LogoGFAnimado>
 }
 
 // ─────────────────────────────────────────────
-// TARJETA PRINCIPAL DE CRISTAL LIGERO CON SHINE
+// TARJETA DE CAMPO DESTACADO
 // ─────────────────────────────────────────────
 
-class _TarjetaPrincipal extends StatefulWidget {
+class _TarjetaDestacada extends StatelessWidget {
+  final CampoFutbol campo;
   final VoidCallback onTap;
-  final AnimationController shineController;
 
-  const _TarjetaPrincipal({
+  const _TarjetaDestacada({
+    required this.campo,
     required this.onTap,
-    required this.shineController,
   });
-
-  @override
-  State<_TarjetaPrincipal> createState() => _TarjetaPrincipalState();
-}
-
-class _TarjetaPrincipalState extends State<_TarjetaPrincipal> {
-  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _pressed ? 0.97 : 1.0,
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.easeOut,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(26),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-            child: Container(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              campo.imagen,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              errorBuilder: (_, __, ___) =>
+                  const ColoredBox(color: fondoTarjeta),
+            ),
+            DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(26),
-                color: fondoTarjeta.withValues(alpha: 0.20),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.14),
-                  width: 0.8,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.10),
+                    fondoOscuro.withValues(alpha: 0.95),
+                  ],
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.20),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
               ),
-              child: Stack(
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        EtiquetaVerde('EXPLORA GRANADA'),
-                        SizedBox(height: 22),
-                        Text(
-                          'Encuentra tu\ncampo ideal',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 28,
-                            height: 33 / 28,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 12),
-                        Text(
-                          'Fútbol sala, fútbol 5,\nfútbol 7 y fútbol 11.',
-                          style: TextStyle(color: textoSecundario),
-                        ),
-                        SizedBox(height: 28),
-                        Row(
-                          children: [
-                            Text(
-                              'EXPLORAR CAMPOS',
-                              style: TextStyle(
-                                color: acentoLima,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                            SizedBox(width: 10),
-                            Icon(Icons.arrow_forward, color: acentoLima),
-                          ],
-                        ),
-                      ],
+                  Text(
+                    campo.nombre,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.barlowCondensed(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      height: 1.0,
                     ),
                   ),
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: AnimatedBuilder(
-                        animation: widget.shineController,
-                        builder: (context, _) {
-                          final t = widget.shineController.value;
-                          final offset = -1.0 + t * 2.4;
-                          return ShaderMask(
-                            blendMode: BlendMode.srcATop,
-                            shaderCallback: (rect) {
-                              return LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Colors.transparent,
-                                  Colors.white.withValues(alpha: 0.10),
-                                  Colors.transparent,
-                                ],
-                                stops: [
-                                  (offset - 0.2).clamp(0.0, 1.0),
-                                  offset.clamp(0.0, 1.0),
-                                  (offset + 0.2).clamp(0.0, 1.0),
-                                ],
-                              ).createShader(rect);
-                            },
-                            child: const SizedBox.expand(),
-                          );
-                        },
+                  const SizedBox(height: 4),
+                  Text(
+                    campo.ubicacion,
+                    style: const TextStyle(
+                      color: textoSecundario,
+                      fontSize: 12,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: fondoTarjeta.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(50),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.10),
+                      ),
+                    ),
+                    child: Text(
+                      campo.descripcion,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -351,7 +630,90 @@ class _TarjetaPrincipalState extends State<_TarjetaPrincipal> {
 }
 
 // ─────────────────────────────────────────────
-// BOTÓN "MIS PARTIDOS" DE CRISTAL LIGERO
+// INDICADORES DEL CARRUSEL
+// ─────────────────────────────────────────────
+
+class _Indicadores extends StatelessWidget {
+  final int total;
+  final int actual;
+
+  const _Indicadores({required this.total, required this.actual});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(total, (i) {
+        final activo = i == actual;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          height: 6,
+          width: activo ? 22 : 8,
+          decoration: BoxDecoration(
+            color: activo
+                ? acentoLima
+                : Colors.white.withValues(alpha: 0.25),
+            borderRadius: BorderRadius.circular(50),
+          ),
+        );
+      }),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// PUNTO NEÓN LATIENDO
+// ─────────────────────────────────────────────
+
+class _PuntoNeon extends StatefulWidget {
+  @override
+  State<_PuntoNeon> createState() => _PuntoNeonState();
+}
+
+class _PuntoNeonState extends State<_PuntoNeon>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 1),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: Tween(begin: 0.4, end: 1.0).animate(_controller),
+      child: Container(
+        width: 8,
+        height: 8,
+        decoration: BoxDecoration(
+          color: acentoLima,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: acentoLima.withValues(alpha: 0.6),
+              blurRadius: 8,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// BOTÓN "MIS PARTIDOS" DE CRISTAL
 // ─────────────────────────────────────────────
 
 class _BotonMisPartidos extends StatelessWidget {
@@ -500,7 +862,7 @@ class _FadeSlideInState extends State<_FadeSlideIn>
 }
 
 // ─────────────────────────────────────────────
-// FONDO DEPORTIVO: LÍNEAS DE CAMPO MÁS VISIBLES
+// FONDO DEPORTIVO: LÍNEAS DE CAMPO
 // ─────────────────────────────────────────────
 
 class _CampoPainter extends CustomPainter {
@@ -509,7 +871,7 @@ class _CampoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = verdePrincipal.withValues(alpha: 0.18) // más visibles
+      ..color = verdePrincipal.withValues(alpha: 0.18)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6;
 

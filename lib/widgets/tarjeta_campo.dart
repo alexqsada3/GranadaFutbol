@@ -34,8 +34,6 @@ class TarjetaCampo extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // 1. Foto a ancho completo, alineada a la derecha.
-              //    Así no hay borde recto de inicio de imagen.
               Image.asset(
                 campo.imagen,
                 fit: BoxFit.cover,
@@ -43,9 +41,6 @@ class TarjetaCampo extends StatelessWidget {
                 errorBuilder: (_, __, ___) =>
                     const ColoredBox(color: fondoTarjeta),
               ),
-
-              // 2. Degradado largo y progresivo: opaco a la izquierda,
-              //    transparente hacia la derecha. Sin cortes.
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -66,8 +61,6 @@ class TarjetaCampo extends StatelessWidget {
                   ),
                 ),
               ),
-
-              // 3. Contenido
               Padding(
                 padding: const EdgeInsets.all(18),
                 child: Column(
@@ -132,7 +125,7 @@ class TarjetaCampo extends StatelessWidget {
                             const Spacer(),
                             const Icon(
                               Icons.arrow_forward_ios,
-                              color: acentoLima,
+                              color: verdePrincipal, // antes amarillo
                               size: 16,
                             ),
                           ],
